@@ -127,7 +127,7 @@ jobs:
                                                                                     - name: Download IPA from direct URL
                                                                                             if: ${{ !startsWith(inputs.ipa_url, 'https://mega.nz/') }}
                                                                                                     env:
-                                                                                                              IPA_URL: ${{ inputs.ipa_url }}
+                                                                                                              IPA_URL: ${{ inputs.ipa_url || 'https://decrypt.stream/api/v1/download/com.google.ios.youtube?region=us&delivery=local' }}
                                                                                                                       run: |
                                                                                                                                 wget "$IPA_URL" --quiet --no-verbose --tries=3 --retry-connrefused -O youtube.ipa
                                                                                                                                 
